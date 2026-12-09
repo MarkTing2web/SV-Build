@@ -126,6 +126,7 @@ Last updated: 2026-07-04
 - [/portfolio/condominiums/idyllic-suites-geylang-condo.html](https://www.securevision.com.sg/portfolio/condominiums/idyllic-suites-geylang-condo)
 - [/portfolio/condominiums/light-cairnhill-condo.html](https://www.securevision.com.sg/portfolio/condominiums/light-cairnhill-condo)
 - [/portfolio/condominiums/mergui-mansions-novena-condo.html](https://www.securevision.com.sg/portfolio/condominiums/mergui-mansions-novena-condo)
+- [/portfolio/condominiums/nathan-place-intercom-lpr-upgrade.html](https://www.securevision.com.sg/portfolio/condominiums/nathan-place-intercom-lpr-upgrade)
 - [/portfolio/condominiums/newton21-newton-condo.html](https://www.securevision.com.sg/portfolio/condominiums/newton21-newton-condo)
 - [/portfolio/condominiums/rezi-3two-condo.html](https://www.securevision.com.sg/portfolio/condominiums/rezi-3two-condo)
 - [/portfolio/condominiums/suites-cairnhill-intercom-lpr.html](https://www.securevision.com.sg/portfolio/condominiums/suites-cairnhill-intercom-lpr)

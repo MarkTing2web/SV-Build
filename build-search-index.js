@@ -33,6 +33,8 @@ try {
   process.exit(1);
 }
 const articles = SECUREVISION.insights || [];
+const portfolio = SECUREVISION.portfolio || [];
+console.log(`✅ Read ${portfolio.length} portfolio case studies from site-config.js`);
 console.log(`✅ Read ${articles.length} articles from site-config.js`);
 
 // ── 2. Static pages ────────────────────────────────────────────────────────
@@ -86,6 +88,17 @@ staticPages.forEach(function (p) {
   index.push({ url: p.url, title: p.title, section: p.section, excerpt: p.excerpt, tags: p.tags || [] });
 });
 
+// Portfolio case studies from site-config.js (SECUREVISION.portfolio)
+portfolio.forEach(function (c) {
+  index.push({
+    url:     c.url,
+    title:   c.title,
+    section: c.section || 'Portfolio',
+    excerpt: c.excerpt || '',
+    tags:    c.tags || [],
+  });
+});
+
 // Articles from site-config.js
 articles.forEach(function (a) {
   let url = '/insights/' + a.slug;
@@ -113,5 +126,6 @@ fs.writeFileSync(outPath, JSON.stringify(index, null, 2), 'utf8');
 
 console.log(`✅ search-index.json written — ${index.length} entries`);
 console.log(`   Static pages: ${staticPages.length}`);
+console.log(`   Portfolio:    ${portfolio.length}`);
 console.log(`   Articles:     ${articles.length}`);
 console.log(`   Output:       ${outPath}`);

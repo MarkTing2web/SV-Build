@@ -154,6 +154,14 @@
       text:     "System recovery and security restoration for a boutique Novena condominium after infrastructure failure."
     },
     {
+      slug:     "/portfolio/condominiums/nathan-place-intercom-lpr-upgrade",
+      category: "condominiums",
+      image:    "/images/portfolio/condominiums/nathan-place-rel.webp",
+      badge:    "Condominium",
+      title:    "Nathan Place",
+      text:     "A new intercom, face recognition and licence plate recognition for a 45-unit Nathan Road condominium, with a clear plan to bring every resident along."
+    },
+    {
       slug:     "/portfolio/condominiums/newton21-newton-condo",
       category: "condominiums",
       image:    "/images/portfolio/condominiums/newton21-rel.webp",
@@ -477,7 +485,7 @@
   function pickProjects(category, exclude, count) {
     count = count || 3;
     var pool = PROJECTS.filter(function (p) {
-      return p.category === category && p.slug !== exclude;
+      return p.category === category && cleanSlug(p.slug) !== exclude;
     });
 
     /* Pad from fallback categories if needed */
@@ -485,7 +493,7 @@
       var fallbacks = FALLBACK_ORDER[category] || [];
       for (var i = 0; i < fallbacks.length && pool.length < count; i++) {
         var extra = PROJECTS.filter(function (p) {
-          return p.category === fallbacks[i] && p.slug !== exclude;
+          return p.category === fallbacks[i] && cleanSlug(p.slug) !== exclude;
         });
         pool = pool.concat(extra);
       }
@@ -495,10 +503,16 @@
   }
 
   /* ─── RENDER ─────────────────────────────────────────────────────── */
+  /* Treat "/path/page" and "/path/page.html" as the same page,
+     so a page never lists itself under Related Case Studies. */
+  function cleanSlug(u) {
+    return (u || "").replace(/\.html$/i, "").replace(/\/$/, "");
+  }
+
   function renderBlock(el) {
     var categoriesAttr = el.getAttribute("data-categories") || "";
     var category = el.getAttribute("data-category") || "commercial";
-    var exclude  = el.getAttribute("data-exclude")  || "";
+    var exclude  = cleanSlug(el.getAttribute("data-exclude") || "");
     var heading  = el.getAttribute("data-heading")  || "Related Case Studies";
     var eyebrow  = el.getAttribute("data-eyebrow")  || "Next Steps in Discovery";
     var intro    = el.getAttribute("data-intro")    || "Explore how we have solved similar security challenges across Singapore.";
@@ -514,7 +528,7 @@
       for (var c = 0; c < cats.length; c++) {
         var cat = cats[c].trim();
         var pool = PROJECTS.filter(function(p) {
-          return p.category === cat && p.slug !== exclude;
+          return p.category === cat && cleanSlug(p.slug) !== exclude;
         });
         if (pool.length > 0) {
           picks.push(shuffle(pool)[0]);
