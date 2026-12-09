@@ -82,6 +82,14 @@
 
     /* ── CONDOMINIUMS ───────────────────────────────────────────── */
     {
+      slug:     "/portfolio/condominiums/botanic-at-cluny-park-intercom-cctv",
+      category: "condominiums",
+      image:    "/images/portfolio/condominiums/botanic-at-cluny-park-rel.webp",
+      badge:    "Condominium",
+      title:    "Botanic @ Cluny Park",
+      text:     "A face recognition intercom, mobile app and two CCTV cameras replace an unstable system at a six-house estate on Cluny Park Road."
+    },
+    {
       slug:     "/portfolio/condominiums/clearwater-access-salto-partnership",
       category: "condominiums",
       image:    "/images/portfolio/condominiums/the-clearwater-rel.webp",
